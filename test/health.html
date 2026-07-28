@@ -333,6 +333,34 @@
   }
   .trend-table td { padding: 8px 4px; border-bottom: 1px solid var(--line); }
   .trend-table td.num { font-family: "SF Mono", "Menlo", monospace; text-align: right; }
+  @media print {
+    .home-link, .tabs, .sync-status, .banner, .icon-btn, .btn-row,
+    .period-tabs, .history-image-badge, .thumb-remove, .file-input-wrap {
+      display: none !important;
+    }
+    body, #app-root { background: #fff; padding: 0; }
+    .card { border: none; box-shadow: none; padding: 0; margin-bottom: 18px; }
+    .print-btn { display: none !important; }
+  }
+
+  .print-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .card-header-row h2 { margin: 0; }
 </style>
 
 <script type="text/babel" data-presets="react">
@@ -687,7 +715,10 @@ function App() {
 
       {tab === 'history' && (
       <div className="card">
-        <h2>History</h2>
+        <div className="card-header-row">
+          <h2>History</h2>
+          <button className="print-btn" onClick={() => window.print()}>🖨 Print</button>
+        </div>
         {sortedRows.length === 0 ? (
           <div className="empty-state">No records yet.</div>
         ) : (
@@ -761,7 +792,10 @@ function App() {
 
       {tab === 'bp' && (
       <div className="card">
-        <h2>Blood Pressure Trends</h2>
+        <div className="card-header-row">
+          <h2>Blood Pressure Trends</h2>
+          <button className="print-btn" onClick={() => window.print()}>🖨 Print</button>
+        </div>
         <div className="period-tabs">
           <button className={`period-btn ${bpPeriod === 'daily' ? 'active' : ''}`} onClick={() => { setBpPeriod('daily'); setBpPage(0); }}>Daily</button>
           <button className={`period-btn ${bpPeriod === 'weekly' ? 'active' : ''}`} onClick={() => { setBpPeriod('weekly'); setBpPage(0); }}>Weekly</button>
@@ -846,7 +880,10 @@ function App() {
 
       {tab === 'a1c' && (
       <div className="card">
-        <h2>HbA1C Log</h2>
+        <div className="card-header-row">
+          <h2>HbA1C Log</h2>
+          <button className="print-btn" onClick={() => window.print()}>🖨 Print</button>
+        </div>
         {hba1cRows.length === 0 ? (
           <div className="empty-state">No HbA1C records yet.</div>
         ) : (
