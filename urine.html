@@ -452,6 +452,33 @@
     border-color: var(--danger);
     background: var(--danger-soft);
   }
+  @media print {
+    .home-link, .tabs, .sync-status, .banner, .icon-btn, .btn-row,
+    .date-nav input, .print-btn {
+      display: none !important;
+    }
+    body, #app-root { background: #fff; padding: 0; }
+    .card { border: none; box-shadow: none; padding: 0; margin-bottom: 18px; }
+  }
+
+  .print-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .card-header-row h2 { margin: 0; }
 </style>
 
 <script type="text/babel" data-presets="react">
@@ -1015,7 +1042,10 @@ function App() {
       {tab === 'daily' && (
         <div>
           <div className="card">
-            <h2>Select Date</h2>
+            <div className="card-header-row">
+              <h2>Select Date</h2>
+              <button className="print-btn" onClick={() => window.print()}>🖨 Print</button>
+            </div>
             <div className="date-nav">
               <input type="date" value={reportDate} onChange={e => setReportDate(e.target.value)} />
             </div>
@@ -1058,7 +1088,10 @@ function App() {
       {tab === 'weekly' && (
         <div>
           <div className="card">
-            <h2>This Week</h2>
+            <div className="card-header-row">
+              <h2>This Week</h2>
+              <button className="print-btn" onClick={() => window.print()}>🖨 Print</button>
+            </div>
             <div className="stat-grid">
               <div className="stat-box">
                 <div className="num">{currentWeekFreqAvg.toFixed(1)}</div>
